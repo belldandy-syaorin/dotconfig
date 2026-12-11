@@ -30,7 +30,7 @@ end
 require("lazy").setup({
   spec = {
     -- add your plugins here
-    'ahmedkhalf/project.nvim' ,
+    'DrKJeff16/project.nvim' ,
     'folke/noice.nvim' , 'rcarriga/nvim-notify' , 'MunifTanjim/nui.nvim' ,
     'kevinhwang91/nvim-hlslens' ,
     'MeanderingProgrammer/render-markdown.nvim' , 'nvim-treesitter/nvim-treesitter' ,
@@ -110,8 +110,7 @@ require("notify").setup({
 })
 
 -- project.nvim
-require("project_nvim").setup {
-}
+require('project').setup()
 require('telescope').load_extension('projects')
 
 -- telescope.nvim
