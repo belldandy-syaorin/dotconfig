@@ -51,7 +51,17 @@ if vim.fn.executable("aichat") == 1 then
 end
 
 -- clipboard
-if vim.env.SSH_CLIENT or vim.env.SSH_CONNECTION or vim.env.SSH_TTY or vim.env.TERMUX_VERSION then
+if vim.env.TERMUX_VERSION then
+  vim.opt.clipboard = ""
+  vim.api.nvim_create_autocmd("TextYankPost", {
+    callback = function()
+      if vim.v.event.operator == 'y' then
+        local text = table.concat(vim.v.event.regcontents, "\n")
+        vim.fn.system("termux-clipboard-set", text)
+      end
+    end,
+  })
+elseif vim.env.SSH_CLIENT or vim.env.SSH_CONNECTION or vim.env.SSH_TTY then
   vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function()
       if vim.v.event.operator == 'y' then
